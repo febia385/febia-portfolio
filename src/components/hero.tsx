@@ -214,11 +214,11 @@ export default function Hero() {
 
                 <div>
                   <p className="text-sm font-bold">
-                    Security First
+                    Offensive Security
                   </p>
 
                   <p className="text-xs text-muted">
-                    Protect. Detect. Defend.
+                    Identify. Validate. Secure.
                   </p>
                 </div>
               </motion.div>

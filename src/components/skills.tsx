@@ -3,228 +3,252 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import {
+  ShieldCheck,
   Globe,
-  Network,
   Smartphone,
-  Server,
+  Network,
   Car,
-  Radar,
-  Code,
-  Binary,
+  Code2,
+  Terminal,
+  LockKeyhole,
 } from "lucide-react";
 
 const skillCategories = [
   {
-    icon: Globe,
-    title: "Web Application Security",
+    title: "Vulnerability Assessment & Penetration Testing",
+    icon: ShieldCheck,
     description:
-      "Manual and automated security assessments of web applications.",
+      "Manual and automated security assessments, vulnerability validation and technical reporting.",
     skills: [
-      "OWASP Top 10",
+      "VAPT",
       "Burp Suite Professional",
-      "SQL Injection",
-      "XSS",
-      "SSRF",
-      "CSRF",
-      "IDOR",
-      "Access Control",
-      "Session Management",
-      "File Upload Security",
+      "Nessus",
+      "OWASP Top 10",
+      "Vulnerability Validation",
+      "CVSS",
+      "PoC Development",
+      "Security Reporting",
+      "Remediation Retesting",
     ],
   },
   {
-    icon: Network,
-    title: "API Security",
+    title: "Web & API Security",
+    icon: Globe,
     description:
-      "Security testing of REST APIs, authentication and business logic.",
+      "Security assessment of web applications, REST APIs, authentication and access control mechanisms.",
     skills: [
       "Postman",
       "REST APIs",
       "OWASP API Top 10",
+      "Broken Access Control",
+      "IDOR",
+      "SQL Injection",
+      "NoSQL Injection",
+      "XSS",
+      "CSRF",
+      "SSRF",
       "JWT",
-      "BOLA",
       "Rate Limiting",
-      "CORS",
-      "Authentication",
-      "Authorization",
-      "Business Logic Testing",
+      "Security Headers",
+      "File Upload Security",
     ],
   },
   {
-    icon: Smartphone,
     title: "Mobile Application Security",
+    icon: Smartphone,
     description:
-      "Android and iOS application security assessments.",
+      "Static and dynamic security assessments of Android and iOS applications.",
     skills: [
+      "Android Security",
+      "iOS Security",
       "MobSF",
+      "Frida",
       "JADX",
       "APKTool",
       "ADB",
       "Static Analysis",
       "Dynamic Analysis",
-      "Manifest Analysis",
       "OWASP MASVS",
-      "OWASP MASTG",
     ],
   },
   {
-    icon: Server,
-    title: "Network & Infrastructure Security",
+    title: "Network Security",
+    icon: Network,
     description:
-      "Network reconnaissance, vulnerability scanning and traffic analysis.",
+      "Network assessment, service enumeration, traffic analysis and vulnerability identification.",
     skills: [
       "Nmap",
-      "Nessus",
       "Wireshark",
-      "Nikto",
-      "Gobuster",
       "FFUF",
-      "Kali Linux",
-      "Linux",
-      "TLS Analysis",
-      "OpenSSL",
+      "Gobuster",
+      "TCP/IP",
+      "DNS",
+      "HTTP/HTTPS",
+      "TLS/SSL",
+      "Network Enumeration",
+      "Vulnerability Scanning",
     ],
   },
   {
-    icon: Car,
     title: "Automotive Cybersecurity",
+    icon: Car,
     description:
-      "Threat modelling, risk assessment and automotive security engineering.",
+      "Automotive security engineering, threat modelling, risk assessment and security validation.",
     skills: [
+      "TARA",
+      "STRIDE",
+      "MATLAB",
+      "Itemis",
+      "ECU Security",
+      "Automotive VAPT",
+      "Attack Path Analysis",
       "ISO/SAE 21434",
       "UNECE R155",
       "UNECE R156",
-      "TARA",
-      "STRIDE",
-      "Itemis",
-      "ECU Security",
-      "ASPICE",
     ],
   },
   {
-    icon: Radar,
-    title: "Threat Intelligence & SOC",
+    title: "Programming & Scripting",
+    icon: Code2,
     description:
-      "Security monitoring, vulnerability intelligence and incident analysis.",
-    skills: [
-      "Splunk",
-      "SIEM",
-      "EDR",
-      "IOC Analysis",
-      "CVE Research",
-      "CVSS",
-      "Security Advisories",
-      "Incident Response",
-      "Threat Analysis",
-    ],
-  },
-  {
-    icon: Code,
-    title: "Programming & Automation",
-    description:
-      "Scripting, security automation and local AI integration.",
+      "Programming and scripting for security testing, automation and technical analysis.",
     skills: [
       "Python",
       "Bash",
       "PowerShell",
-      "Git",
-      "GitHub",
-      "Ollama",
+      "SQL",
+      "JavaScript",
+      "MATLAB",
       "Security Automation",
-      "Cryptographic Benchmarking",
     ],
   },
   {
-    icon: Binary,
-    title: "Reverse Engineering",
+    title: "Operating Systems & Security Tools",
+    icon: Terminal,
     description:
-      "Binary inspection, application analysis and security research.",
+      "Security testing across different operating systems and technical environments.",
     skills: [
-      "Ghidra",
-      "IDA",
-      "GHex",
-      "Binary Analysis",
-      "Malware Analysis",
-      "Digital Forensics",
+      "Kali Linux",
+      "Ubuntu",
+      "Windows",
+      "WSL",
+      "Git",
+      "SQLMap",
+      "BloodHound",
+      "PowerView",
+      "OWASP ZAP",
+    ],
+  },
+  {
+    title: "Cryptography & Security Standards",
+    icon: LockKeyhole,
+    description:
+      "Cryptographic principles, secure communication and industry cybersecurity standards.",
+    skills: [
+      "AES",
+      "DES",
+      "Blowfish",
+      "ChaCha20",
+      "Encryption",
+      "Hashing",
+      "Digital Signatures",
+      "ISO/IEC 27001",
+      "GDPR",
+      "OWASP",
     ],
   },
 ];
 
 export default function Skills() {
-  const reduceMotion = useReducedMotion();
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="skills" className="relative px-6 py-24">
+    <section
+      id="skills"
+      className="relative scroll-mt-24 px-6 py-24"
+    >
       <div className="mx-auto max-w-7xl">
+        <motion.div
+          initial={
+            shouldReduceMotion
+              ? false
+              : { opacity: 0, y: 20 }
+          }
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mb-14 text-center"
+        >
+          <span className="text-sm font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400">
+            Expertise
+          </span>
 
-        <div className="mb-12">
-          <p className="mb-3 font-mono text-sm tracking-widest text-primary">
-            03 / TECHNICAL EXPERTISE
-          </p>
-
-          <h2 className="text-4xl font-bold md:text-5xl">
-            Technical{" "}
-            <span className="gradient-text">Skills</span>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 dark:text-white md:text-4xl">
+            Technical Skills
           </h2>
 
-          <div className="mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-blue-500 to-purple-500" />
-
-          <p className="mt-5 max-w-2xl text-muted">
-            A collection of cybersecurity tools, technologies,
-            frameworks, and methodologies developed through
-            professional experience, academic research,
-            and hands-on security assessments.
+          <p className="mx-auto mt-4 max-w-2xl text-slate-600 dark:text-slate-400">
+            A comprehensive technical skill set spanning
+            penetration testing, application security,
+            automotive cybersecurity and security engineering.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {skillCategories.map((category, index) => {
+            const Icon = category.icon;
 
-          {skillCategories.map((category, index) => (
-            <motion.article
-              key={category.title}
-              initial={
-                reduceMotion
-                  ? false
-                  : { opacity: 0, y: 25 }
-              }
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: reduceMotion ? 0 : 0.5,
-                delay: reduceMotion ? 0 : (index % 3) * 0.1,
-              }}
-              className="glass-card p-6"
-            >
+            return (
+              <motion.article
+                key={category.title}
+                initial={
+                  shouldReduceMotion
+                    ? false
+                    : { opacity: 0, y: 24 }
+                }
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.4,
+                  delay: shouldReduceMotion
+                    ? 0
+                    : index * 0.06,
+                }}
+                whileHover={
+                  shouldReduceMotion
+                    ? undefined
+                    : { y: -5 }
+                }
+                className="group rounded-2xl border border-slate-200 bg-white/80 p-6 shadow-sm transition-colors hover:border-blue-400/50 dark:border-slate-800 dark:bg-slate-900/50"
+              >
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
+                  <Icon
+                    className="h-6 w-6"
+                    aria-hidden="true"
+                  />
+                </div>
 
-              <div className="mb-5 inline-flex rounded-xl bg-primary/10 p-3">
-                <category.icon
-                  size={28}
-                  className="text-primary"
-                />
-              </div>
+                <h3 className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">
+                  {category.title}
+                </h3>
 
-              <h3 className="mb-3 text-xl font-bold">
-                {category.title}
-              </h3>
+                <p className="mb-5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                  {category.description}
+                </p>
 
-              <p className="mb-6 text-sm leading-relaxed text-muted">
-                {category.description}
-              </p>
-
-              <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-md border border-border bg-background px-3 py-1.5 text-xs text-muted transition-colors hover:border-primary hover:text-primary"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-
-            </motion.article>
-          ))}
-
+                <div className="flex flex-wrap gap-2">
+                  {category.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded-lg border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-blue-400/50 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:text-blue-400"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>
