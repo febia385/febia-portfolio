@@ -1,341 +1,248 @@
 
 "use client";
 
-import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
-  ShieldCheck,
   LockKeyhole,
-  Car,
+  ShieldCheck,
+  MessageSquareLock,
+  CalendarDays,
+  ChevronRight,
   Smartphone,
-  BrainCircuit,
-  Radar,
-  ChevronDown,
 } from "lucide-react";
-
-const categories = [
-  "All",
-  "Offensive Security",
-  "Research",
-  "Automotive",
-  "Automation",
-  "Threat Intelligence",
-];
 
 const projects = [
   {
-    id: 1,
-    icon: ShieldCheck,
-    title: "Web & API Penetration Testing",
-    category: "Offensive Security",
-    type: "Professional",
-    status: "Professional Experience",
-    description:
-      "Security assessments of web applications and REST APIs using manual and automated penetration testing methodologies.",
-    highlights: [
-      "OWASP Web and API security testing.",
-      "Authentication and authorization assessments.",
-      "Business logic and input validation testing.",
-      "CVSS scoring and vulnerability reporting.",
-      "Remediation validation and security retesting.",
-    ],
-    tools: [
-      "Burp Suite",
-      "Postman",
-      "OWASP",
-      "Kali Linux",
-      "CVSS",
-    ],
-  },
-  {
-    id: 2,
+    title:
+      "Symmetric Cryptographic Algorithm Performance Testing Framework",
+    date: "June 2024",
+    category: "Cryptography & Security Research",
     icon: LockKeyhole,
-    title: "Cryptographic Algorithm Benchmarking",
-    category: "Research",
-    type: "MSc Dissertation",
-    status: "Completed",
     description:
-      "Comparative performance and security analysis of symmetric cryptographic algorithms across varying data sizes.",
+      "Developed a modular Python benchmarking framework to evaluate the performance, efficiency and scalability of symmetric cryptographic algorithms.",
     highlights: [
-      "Benchmarked AES, DES, Blowfish and ChaCha20.",
-      "Evaluated encryption and decryption performance.",
-      "Measured CPU and memory resource consumption.",
-      "Explored multithreading and scalability.",
-      "Analysed cryptographic security considerations.",
+      "Evaluated AES, DES, Blowfish and ChaCha20 encryption algorithms.",
+      "Measured encryption and decryption speed, CPU usage and memory consumption.",
+      "Analysed algorithm scalability across different file sizes.",
+      "Implemented multithreading and performance measurement using psutil and timeit.",
     ],
-    tools: [
+    technologies: [
       "Python",
       "AES",
       "DES",
       "Blowfish",
       "ChaCha20",
+      "Multithreading",
       "psutil",
+      "timeit",
+      "Cryptography",
     ],
   },
   {
-    id: 3,
-    icon: Car,
-    title: "Automotive Threat Analysis & Risk Assessment",
-    category: "Automotive",
-    type: "Professional",
-    status: "Completed Engagement",
+    title: "Penetration Testing and Security Assessment",
+    date: "January 2024",
+    category: "Wireless & IoT Security",
+    icon: ShieldCheck,
     description:
-      "Cybersecurity risk assessment of electric vehicle inductive charging systems using automotive security standards.",
+      "Conducted a wireless security assessment of a Google Nest Outdoor Camera to identify security weaknesses and evaluate potential risks.",
     highlights: [
-      "Identified cybersecurity assets and threat scenarios.",
-      "Applied STRIDE threat modelling.",
-      "Performed threat analysis and risk assessment.",
-      "Evaluated cybersecurity controls.",
-      "Supported ISO/SAE 21434 compliance activities.",
+      "Performed wireless security testing using Kali Linux.",
+      "Evaluated wireless communication security and device resilience.",
+      "Identified security weaknesses and assessed their potential impact.",
+      "Documented findings and provided remediation recommendations.",
     ],
-    tools: [
-      "ISO/SAE 21434",
-      "TARA",
-      "STRIDE",
-      "Itemis",
-      "UNECE R155",
+    technologies: [
+      "Kali Linux",
+      "Wireless Security",
+      "IoT Security",
+      "Penetration Testing",
+      "Vulnerability Assessment",
+      "Security Reporting",
     ],
   },
   {
-    id: 4,
-    icon: Smartphone,
-    title: "Mobile Application Security Assessment",
-    category: "Offensive Security",
-    type: "Professional",
-    status: "Ongoing Practice",
+    title: "Secure Chat Application",
+    date: "May 2023",
+    category: "Secure Application Development",
+    icon: MessageSquareLock,
     description:
-      "Static and dynamic security analysis of Android applications, alongside static security assessments of iOS applications.",
+      "Developed a secure messaging application incorporating encryption, authentication and role-based access control to protect user communications.",
     highlights: [
-      "APK and IPA package inspection.",
-      "Android manifest and permission analysis.",
-      "Exported component security review.",
-      "Application configuration and binary analysis.",
-      "Android runtime security testing.",
+      "Implemented Blowfish encryption for secure messaging.",
+      "Integrated JWT-based authentication and secure key exchange.",
+      "Implemented role-based access control.",
+      "Conducted vulnerability assessments covering SQL Injection, XSS and CSRF.",
     ],
-    tools: [
-      "MobSF",
-      "JADX",
-      "APKTool",
-      "ADB",
-      "OWASP MASVS",
-    ],
-  },
-  {
-    id: 5,
-    icon: BrainCircuit,
-    title: "Local AI Integration with Burp Suite",
-    category: "Automation",
-    type: "Personal Research",
-    status: "In Development",
-    description:
-      "Exploring privacy-focused integration of locally hosted large language models into penetration testing workflows.",
-    highlights: [
-      "Configured a local Ollama environment.",
-      "Deployed the Qwen 2.5 language model.",
-      "Validated local model API communication.",
-      "Explored Burp Suite extension integration.",
-      "Focused on offline processing and data privacy.",
-    ],
-    tools: [
-      "Ollama",
-      "Qwen 2.5",
+    technologies: [
+      "Blowfish",
+      "JWT",
+      "RBAC",
+      "Python",
       "Burp Suite",
-      "Java",
-      "Kotlin",
-      "Gradle",
+      "OWASP ZAP",
+      "Secure Key Exchange",
+      "Application Security",
     ],
   },
   {
-    id: 6,
-    icon: Radar,
-    title: "Cyber Threat Intelligence & CVE Analysis",
-    category: "Threat Intelligence",
-    type: "Professional",
-    status: "Ongoing Practice",
-    description:
-      "Monitoring emerging cybersecurity threats and analysing publicly disclosed vulnerabilities to support security awareness and remediation.",
-    highlights: [
-      "Research newly disclosed vulnerabilities.",
-      "Analyse CVSS severity and exploitation impact.",
-      "Review known exploited vulnerabilities.",
-      "Prepare technical security advisories.",
-      "Identify relevant remediation recommendations.",
-    ],
-    tools: [
-      "CVE",
-      "CVSS",
-      "NVD",
-      "CISA KEV",
-      "Threat Intelligence",
-    ],
-  },
+  title: "Zrush – Mobile Application Security Assessment",
+  date: "December 2026",
+  category: "Mobile Application Security",
+  icon: Smartphone,
+  description:
+    "Conducted a mobile application security assessment of Zrush across Android and iOS platforms, focusing on application security controls, configuration weaknesses and potential vulnerabilities.",
+  highlights: [
+    "Performed static analysis of Android APK and iOS IPA packages.",
+    "Reviewed application permissions, exported components and security configurations.",
+    "Analysed application binaries, embedded resources and sensitive data exposure.",
+    "Assessed mobile security controls against OWASP MASVS guidelines.",
+    "Documented security observations and remediation recommendations.",
+  ],
+  technologies: [
+    "Android",
+    "iOS",
+    "MobSF",
+    "JADX",
+    "APKTool",
+    "ADB",
+    "Burp Suite",
+    "Frida",
+    "OWASP MASVS",
+    "Mobile VAPT",
+  ],
+},
 ];
 
 export default function Projects() {
-  const [category, setCategory] = useState("All");
-  const [expanded, setExpanded] = useState<number[]>([]);
-  const reduceMotion = useReducedMotion();
-
-  const filteredProjects = projects.filter(
-    (project) =>
-      category === "All" || project.category === category
-  );
-
-  function toggleProject(id: number) {
-    setExpanded((previous) =>
-      previous.includes(id)
-        ? previous.filter((item) => item !== id)
-        : [...previous, id]
-    );
-  }
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="projects" className="relative px-6 py-24">
+    <section
+      id="projects"
+      className="relative scroll-mt-24 px-6 py-24"
+    >
       <div className="mx-auto max-w-7xl">
+        <motion.div
+          initial={
+            shouldReduceMotion
+              ? false
+              : { opacity: 0, y: 20 }
+          }
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mb-14 text-center"
+        >
+          <span className="text-sm font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400">
+            Portfolio
+          </span>
 
-        <div className="mb-12">
-          <p className="mb-3 font-mono text-sm tracking-widest text-primary">
-            05 / FEATURED WORK
-          </p>
-
-          <h2 className="text-4xl font-bold md:text-5xl">
-            Cybersecurity{" "}
-            <span className="gradient-text">Projects</span>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 dark:text-white md:text-4xl">
+            Featured Projects
           </h2>
 
-          <div className="mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-blue-500 to-purple-500" />
+          <p className="mx-auto mt-4 max-w-2xl text-slate-600 dark:text-slate-400">
+  Selected professional and academic projects demonstrating
+  practical expertise in penetration testing, mobile application
+  security, cryptography and secure application development.
+</p>
+        </motion.div>
 
-          <p className="mt-5 max-w-2xl text-muted">
-            Selected professional engagements, academic
-            research, and personal projects demonstrating
-            practical cybersecurity capabilities.
-          </p>
-        </div>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {projects.map((project, index) => {
+            const Icon = project.icon;
 
-        {/* Category filters */}
-        <div className="mb-10 flex flex-wrap gap-3">
-          {categories.map((item) => (
-            <button
-              key={item}
-              onClick={() => setCategory(item)}
-              aria-pressed={category === item}
-              className={`rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${
-                category === item
-                  ? "border-blue-600 bg-blue-600 text-white"
-                  : "border-border bg-card text-muted hover:border-primary hover:text-primary"
-              }`}
-            >
-              {item}
-            </button>
-          ))}
-        </div>
-
-        {/* Project cards */}
-        <div className="grid items-start gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {filteredProjects.map((project, index) => (
-            <motion.article
-              key={project.id}
-              initial={
-                reduceMotion
-                  ? false
-                  : { opacity: 0, y: 20 }
-              }
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: reduceMotion ? 0 : 0.4,
-                delay: reduceMotion ? 0 : index * 0.07,
-              }}
-              className="glass-card overflow-hidden p-6"
-            >
-
-              <div className="mb-6 flex items-start justify-between gap-3">
-
-                <div className="rounded-xl bg-primary/10 p-4">
-                  <project.icon
-                    size={32}
-                    className="text-primary"
+            return (
+              <motion.article
+                key={project.title}
+                initial={
+                  shouldReduceMotion
+                    ? false
+                    : { opacity: 0, y: 24 }
+                }
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.5,
+                  delay: shouldReduceMotion
+                    ? 0
+                    : index * 0.1,
+                }}
+                whileHover={
+                  shouldReduceMotion
+                    ? undefined
+                    : { y: -5 }
+                }
+                className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white/80 p-6 shadow-sm transition-colors hover:border-blue-400/50 dark:border-slate-800 dark:bg-slate-900/50"
+              >
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
+                  <Icon
+                    className="h-6 w-6"
+                    aria-hidden="true"
                   />
                 </div>
 
-                <span className="rounded-md border border-border bg-background px-3 py-1 text-xs text-muted">
-                  {project.type}
+                <span className="mb-3 text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                  {project.category}
                 </span>
 
-              </div>
+                <h3 className="mb-3 text-xl font-semibold leading-snug text-slate-900 dark:text-white">
+                  {project.title}
+                </h3>
 
-              <p className="mb-2 font-mono text-xs text-primary">
-                {project.category}
-              </p>
+                <div className="mb-4 flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                  <CalendarDays
+                    className="h-4 w-4"
+                    aria-hidden="true"
+                  />
+                  {project.date}
+                </div>
 
-              <h3 className="mb-4 text-xl font-bold">
-                {project.title}
-              </h3>
+                <p className="mb-5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                  {project.description}
+                </p>
 
-              <p className="mb-5 text-sm leading-relaxed text-muted">
-                {project.description}
-              </p>
+                <div className="mb-6">
+                  <h4 className="mb-3 text-sm font-semibold text-slate-900 dark:text-white">
+                    Key Highlights
+                  </h4>
 
-              <div className="mb-5 flex flex-wrap gap-2">
-                {project.tools.map((tool) => (
-                  <span
-                    key={tool}
-                    className="rounded-md border border-border bg-background px-2 py-1 text-xs text-muted"
-                  >
-                    {tool}
-                  </span>
-                ))}
-              </div>
+                  <ul className="space-y-3">
+                    {project.highlights.map((highlight) => (
+                      <li
+                        key={highlight}
+                        className="flex items-start gap-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400"
+                      >
+                        <ChevronRight
+                          className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400"
+                          aria-hidden="true"
+                        />
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-              <p className="mb-5 text-xs text-primary">
-                {project.status}
-              </p>
+                <div className="mt-auto border-t border-slate-200 pt-5 dark:border-slate-800">
+                  <h4 className="mb-3 text-sm font-semibold text-slate-900 dark:text-white">
+                    Technologies & Skills
+                  </h4>
 
-              <button
-                onClick={() => toggleProject(project.id)}
-                aria-expanded={expanded.includes(project.id)}
-                aria-controls={`project-details-${project.id}`}
-                className="flex w-full items-center justify-between border-t border-border pt-4 text-sm font-medium text-primary"
-              >
-                {expanded.includes(project.id)
-                  ? "Hide Details"
-                  : "View Project Details"}
-
-                <ChevronDown
-                  size={18}
-                  className={`transition-transform ${
-                    expanded.includes(project.id)
-                      ? "rotate-180"
-                      : ""
-                  }`}
-                />
-              </button>
-
-              <div
-                id={`project-details-${project.id}`}
-                hidden={!expanded.includes(project.id)}
-              >
-                <ul className="mt-5 space-y-3">
-                  {project.highlights.map((highlight) => (
-                    <li
-                      key={highlight}
-                      className="flex items-start gap-3 text-sm leading-relaxed text-muted"
-                    >
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                      {highlight}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-            </motion.article>
-          ))}
+                  <div className="flex flex-wrap gap-2">
+                    {project.technologies.map((technology) => (
+                      <span
+                        key={technology}
+                        className="rounded-lg border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-blue-400/50 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:text-blue-400"
+                      >
+                        {technology}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
-
-        <p className="mt-8 text-sm italic text-muted">
-          Professional engagements are presented in
-          anonymised form to protect client confidentiality.
-        </p>
-
       </div>
     </section>
   );

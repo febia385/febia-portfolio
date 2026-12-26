@@ -195,23 +195,28 @@ export default function Contact() {
               />
             </a>
 
-            {/* GitHub Placeholder */}
+            {/* GitHub */}
 
-            <div className="glass-card flex items-center gap-4 p-5">
-              <div className="rounded-xl bg-purple-500/10 p-4 text-accent">
-                <GitBranch size={25} />
-              </div>
+<a
+  href="https://github.com/febia385"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="glass-card flex items-center gap-4 p-5 transition-all hover:border-purple-500/50"
+>
+  <div className="rounded-xl bg-purple-500/10 p-4 text-accent">
+    <GitBranch size={25} />
+  </div>
 
-              <div className="flex-1">
-                <h3 className="mb-1 font-semibold">
-                  GitHub
-                </h3>
+  <div className="flex-1">
+    <h3 className="mb-1 font-semibold">
+      GitHub
+    </h3>
 
-                <p className="text-sm text-muted">
-                  Projects and repositories coming soon
-                </p>
-              </div>
-            </div>
+    <p className="text-sm text-muted">
+      github.com/febia385
+    </p>
+  </div>
+</a>
 
             {/* Location */}
 

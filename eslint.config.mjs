@@ -7,12 +7,17 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Override default ignores of eslint-config-next.
   globalIgnores([
-    // Default ignores of eslint-config-next:
-    ".next/**",
-    "out/**",
-    "build/**",
-    "next-env.d.ts",
-  ]),
+
+".next/**",
+
+"out/**",
+
+"build/**",
+".vercel/**",
+
+"next-env.d.ts",
+
+]),
 ]);
 
 export default eslintConfig;

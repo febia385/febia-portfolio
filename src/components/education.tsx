@@ -14,8 +14,8 @@ const education = [
   {
     degree: "MSc Cyber Security",
     university: "University of Birmingham",
-    location: "United Kingdom",
-    duration: "September 2023 – September 2024",
+    location: "Birmingham, United Kingdom",
+    duration: "September 2023 – December 2024",
     grade: "Distinction",
     description:
       "Advanced postgraduate study covering offensive security, cryptography, digital forensics, and secure system design.",
@@ -26,12 +26,12 @@ const education = [
       "Secure Software & Hardware Systems",
     ],
     dissertation:
-      "Comparative Performance and Security Analysis of Cryptographic Algorithms",
+      "Symmetric Cryptographic Algorithm Performance Testing Framework",
   },
   {
     degree: "Bachelor's in Information Technology",
     university: "Anna University",
-    location: "India",
+    location: "Chennai, India",
     duration: "August 2019 – June 2023",
     grade: "CGPA: 9.14 / 10",
     description:
@@ -43,7 +43,7 @@ const education = [
       "Operating Systems",
       "Software Engineering",
     ],
-    dissertation: "",
+    dissertation: "Secure Chat Application with End-to-End Encryption",
   },
 ];
 
