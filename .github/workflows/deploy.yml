@@ -1,0 +1,119 @@
+
+name: Secure Portfolio Deployment
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - security/csp-hardening
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: TypeScript validation
+        run: npx tsc --noEmit
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@69.10.0
+
+      - name: Pull Vercel environment
+        run: |
+          if [ "$GITHUB_REF_NAME" = "main" ]; then
+            vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+          else
+            vercel pull --yes --environment=preview --token="$VERCEL_TOKEN"
+          fi
+
+      - name: Build deployment artifacts
+        run: |
+          if [ "$GITHUB_REF_NAME" = "main" ]; then
+            vercel build --prod --token="$VERCEL_TOKEN"
+          else
+            vercel build --token="$VERCEL_TOKEN"
+          fi
+
+      - name: Generate enforced CSP
+        run: node scripts/generate-csp.mjs
+
+      - name: Validate security configuration
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+
+          const config = JSON.parse(
+            fs.readFileSync(".vercel/output/config.json", "utf8")
+          );
+
+          const routes = config.routes.filter(
+            r => r.headers?.["Content-Security-Policy"]
+          );
+
+          if (routes.length !== 1)
+            throw new Error("Unexpected CSP route count");
+
+          const headers = routes[0].headers;
+          const csp = headers["Content-Security-Policy"];
+
+          const scriptSrc = csp.match(
+            /(?:^|;\s*)script-src\s+([^;]+)/
+          )?.[1];
+
+          if (!scriptSrc)
+            throw new Error("Missing script-src");
+
+          if (scriptSrc.includes("'unsafe-inline'"))
+            throw new Error("Unsafe inline scripts enabled");
+
+          if (scriptSrc.includes("'unsafe-eval'"))
+            throw new Error("Unsafe eval enabled");
+
+          if (!scriptSrc.includes("'sha256-"))
+            throw new Error("Missing CSP hashes");
+
+          if (!csp.includes("require-trusted-types-for 'script'"))
+            throw new Error("Trusted Types missing");
+
+          if (headers["Content-Security-Policy-Report-Only"])
+            throw new Error("Unexpected Report-Only policy");
+
+          console.log("All CSP security checks passed");
+          NODE
+
+      - name: Deploy secure portfolio
+        run: |
+          if [ "$GITHUB_REF_NAME" = "main" ]; then
+            vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+          else
+            vercel deploy --prebuilt --token="$VERCEL_TOKEN"
+          fi
