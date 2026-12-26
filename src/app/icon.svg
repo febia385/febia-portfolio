@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="shieldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"></stop>
+      <stop offset="100%" stop-color="#a78bfa"></stop>
+    </linearGradient>
+
+    <linearGradient id="backgroundGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080d19"></stop>
+      <stop offset="100%" stop-color="#172344"></stop>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="128" height="128" rx="25" fill="url(#backgroundGradient)"></rect>
+
+  <!-- Cybersecurity Shield -->
+  <path d="M64 13 L108 30 V63
+       C108 87 88 105 64 117
+       C40 105 20 87 20 63
+       V30 Z" fill="#162238" stroke="url(#shieldGradient)" stroke-width="5" stroke-linejoin="round"></path>
+
+  <!-- FT Monogram -->
+  <text x="64" y="72" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="800" text-anchor="middle" fill="#f8fafc">FT</text>
+
+  <!-- Security Checkmark -->
+  <path d="M53 86 L61 94 L77 78" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
