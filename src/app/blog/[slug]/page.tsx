@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
+import { siteConfig } from "@/lib/site";
 
 import {
   ArrowLeft,
@@ -40,16 +41,20 @@ export async function generateMetadata({
   }
 
   return {
+  title: post.title,
+  description: post.description,
+  keywords: post.tags,
+  authors: [{ name: "Febia Thomas" }],
+  alternates: {
+    canonical: siteConfig.url + "/blog/" + post.slug,
+  },
+  openGraph: {
     title: post.title,
     description: post.description,
-    keywords: post.tags,
-    authors: [{ name: "Febia Thomas" }],
-    openGraph: {
-      title: post.title,
-      description: post.description,
-      type: "article",
-    },
-  };
+    type: "article",
+    url: siteConfig.url + "/blog/" + post.slug,
+  },
+};
 }
 
 export default async function BlogArticle({

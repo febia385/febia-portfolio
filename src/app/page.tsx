@@ -10,7 +10,15 @@ import Terminal from "@/components/terminal";
 import Blog from "@/components/blog";
 import Contact from "@/components/contact";
 import Footer from "@/components/footer";
+import type { Metadata } from "next";
+import { siteConfig } from "@/lib/site";
 
+export const metadata: Metadata = {
+  title: "Curriculum Vitae",
+  alternates: {
+    canonical: siteConfig.url + "/cv",
+  },
+};
 export default function Home() {
   return (
     <>

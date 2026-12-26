@@ -6,9 +6,7 @@ export const siteConfig = {
   description:
     "Cybersecurity professional specialising in penetration testing, web, API, mobile and automotive security.",
 
-  url:
-    process.env.SITE_URL ||
-    "http://localhost:3000",
+  url: process.env.SITE_URL || "https://febiathomas.vercel.app",
 
   email: "febiathomas446@gmail.com",
 
