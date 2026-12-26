@@ -4,6 +4,9 @@ import "./globals.css";
 import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  verification: {
+  google: "Fa6ok3byFyuqBuHtRCB28RUYzGEHFuCIu11LR9PEgDg",
+  },
   title: {
     default: "Febia Thomas | Cybersecurity Professional",
     template: "%s | Febia Thomas",
