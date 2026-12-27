@@ -106,7 +106,7 @@ export default function Hero() {
             {/* Professional Summary */}
             <p className="mb-8 max-w-xl text-justify text-base leading-relaxed text-muted md:text-lg">
               Cybersecurity professional with an MSc in Cyber
-              Security from the University of Birmingham,
+              Security from the University of Birmingham, United Kingdom,
               graduating with Distinction. Specialising in
               penetration testing, vulnerability assessment,
               application security and automotive cybersecurity.
