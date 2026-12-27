@@ -183,11 +183,11 @@ export default function Skills() {
             Expertise
           </span>
 
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 dark:text-white md:text-4xl">
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
             Technical Skills
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-slate-600 dark:text-slate-400">
+          <p className="mx-auto mt-4 max-w-2xl text-muted">
             A comprehensive technical skill set spanning
             penetration testing, application security,
             automotive cybersecurity and security engineering.
@@ -228,11 +228,11 @@ export default function Skills() {
                   />
                 </div>
 
-                <h3 className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">
+                <h3 className="mb-3 text-lg font-semibold text-foreground">
                   {category.title}
                 </h3>
 
-                <p className="mb-5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                <p className="mb-5 text-sm leading-relaxed text-muted">
                   {category.description}
                 </p>
 
@@ -240,7 +240,7 @@ export default function Skills() {
                   {category.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="rounded-lg border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-blue-400/50 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:text-blue-400"
+                      className="rounded-lg border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-800 transition-colors hover:border-blue-400/50 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-100 dark:hover:text-blue-400"
                     >
                       {skill}
                     </span>

@@ -32,7 +32,7 @@ const achievements = [
   {
     icon: Code2,
     value: "9.14 / 10",
-    label: "Undergraduate CGPA",
+    label: "B.Tech CGPA",
   },
 ];
 
@@ -86,7 +86,7 @@ export default function About() {
 
             <div className="space-y-5 leading-relaxed text-muted text-justify">
               <p>
-                I am Febia Thomas, a cybersecurity professional
+                A Cybersecurity Professional
                 with hands-on experience in penetration testing,
                 vulnerability assessment, security engineering,
                 and threat analysis.
@@ -96,22 +96,22 @@ export default function About() {
                 I hold an MSc in Cyber Security with Distinction
                 from the University of Birmingham, United Kingdom,
                 and a Bachelor&apos;s degree in Information Technology
-                from Anna University.
+                from Sri Venkateswara College of Engineering, Anna University.
               </p>
 
               <p>
-                My professional experience spans web application,
-                API, mobile application, and automotive cybersecurity.
+                My professional experience spans Web application,
+                API, Mobile application, and Automotive cybersecurity.
                 I focus on identifying security weaknesses,
                 evaluating their business impact, and recommending
                 effective remediation strategies.
               </p>
 
               <p>
-                I am particularly interested in offensive security,
-                application security, threat intelligence, and the
+                My interests are around Offensive security,
+                Application security, Threat intelligence, and the
                 integration of emerging technologies into
-                cybersecurity workflows.
+                Cybersecurity workflows.
               </p>
 
             </div>

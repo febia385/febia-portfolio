@@ -532,7 +532,7 @@ export default function Terminal() {
               <span className="h-3 w-3 rounded-full bg-green-500" />
             </div>
 
-            <div className="flex items-center gap-2 font-mono text-xs text-slate-400 sm:text-sm">
+            <div className="flex items-center gap-2 font-mono text-xs text-slate-300 sm:text-sm">
               <TerminalIcon size={16} />
               febia@portfolio: ~
             </div>
@@ -542,7 +542,7 @@ export default function Terminal() {
               onClick={clearTerminal}
               aria-label="Clear terminal"
               title="Clear terminal"
-              className="rounded-md p-2 text-slate-400 transition-colors hover:bg-slate-800 hover:text-red-400"
+              className="rounded-md p-2 text-slate-300 transition-colors hover:bg-slate-800 hover:text-red-400"
             >
               <Trash2 size={17} />
             </button>
@@ -565,11 +565,11 @@ export default function Terminal() {
                 FEBIA THOMAS
               </p>
 
-              <p className="text-slate-300">
+              <p className="text-slate-100">
                 Cybersecurity Portfolio Terminal
               </p>
 
-              <p className="mt-3 text-slate-400">
+              <p className="mt-3 text-slate-300">
                 Welcome! Type{" "}
                 <span className="text-green-400">
                   help
@@ -577,7 +577,7 @@ export default function Terminal() {
                 to see available commands.
               </p>
 
-              <p className="mt-2 text-slate-400">
+              <p className="mt-2 text-slate-300">
                 Simulated terminal. No system commands
                 are executed.
               </p>
@@ -602,7 +602,7 @@ export default function Terminal() {
 
                 </div>
 
-                <pre className="whitespace-pre-wrap break-words font-mono text-slate-300">
+                <pre className="whitespace-pre-wrap break-words font-mono text-slate-100">
                   {entry.output}
                 </pre>
 
@@ -635,7 +635,7 @@ export default function Terminal() {
               spellCheck={false}
               aria-label="Terminal command"
               placeholder="Type a command..."
-              className="min-w-0 flex-1 bg-transparent text-slate-100 caret-green-400 outline-none placeholder:text-slate-400"
+              className="min-w-0 flex-1 bg-transparent text-slate-100 caret-green-400 outline-none placeholder:text-slate-300"
             />
 
             <button

@@ -30,7 +30,7 @@ const highlights = [
   {
     icon: GraduationCap,
     title: "MSc Cyber Security",
-    description: "University of Birmingham",
+    description: "University of Birmingham - OnSite",
     location: "Birmingham, United Kingdom",
   },
   {
@@ -98,7 +98,7 @@ export default function Hero() {
 
             {/* Job Title */}
             <h2 className="mb-6 text-xl font-semibold text-foreground md:text-2xl">
-              VAPT Tester{" "}
+              Security Analyst (VAPT){" "}
               <span className="text-primary">|</span>{" "}
               Cybersecurity Engineer
             </h2>

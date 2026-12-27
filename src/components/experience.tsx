@@ -11,7 +11,7 @@ import {
 
 const experiences = [
   {
-    role: "Junior VAPT Tester",
+    role: "Security Analyst (VAPT)",
     company: "Strongbox IT",
     location: "Chennai, India",
     duration: "February 2026 – Present",

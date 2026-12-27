@@ -56,7 +56,7 @@
   margin-bottom: 1.5rem;
   line-height: 1.9;
   color: var(--foreground);
-  opacity: 0.9;
+  opacity: 1;
 }
 
 .blog-content strong {
@@ -346,18 +346,18 @@
   --card: #ffffff;
   --primary: #0284c7;
   --accent: #7c3aed;
-  --muted: #64748b;
+  --muted: #475569;
   --border: #e2e8f0;
   --terminal: #050912;
 }
 
 .dark {
   --background: #080d19;
-  --foreground: #f1f5f9;
+  --foreground: #f8fafc;
   --card: #121c30;
   --primary: #38bdf8;
-  --accent: #8b5cf6;
-  --muted: #94a3b8;
+  --accent: #a78bfa;
+  --muted: #cbd5e1;
   --border: #26354b;
   --terminal: #050912;
 }

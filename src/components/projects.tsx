@@ -137,11 +137,11 @@ export default function Projects() {
             Portfolio
           </span>
 
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 dark:text-white md:text-4xl">
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
             Featured Projects
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-slate-600 dark:text-slate-400">
+          <p className="mx-auto mt-4 max-w-2xl text-muted">
   Selected professional and academic projects demonstrating
   practical expertise in penetration testing, mobile application
   security, cryptography and secure application development.
@@ -186,11 +186,11 @@ export default function Projects() {
                   {project.category}
                 </span>
 
-                <h3 className="mb-3 text-xl font-semibold leading-snug text-slate-900 dark:text-white">
+                <h3 className="mb-3 text-xl font-semibold leading-snug text-foreground">
                   {project.title}
                 </h3>
 
-                <div className="mb-4 flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                <div className="mb-4 flex items-center gap-2 text-sm text-muted">
                   <CalendarDays
                     className="h-4 w-4"
                     aria-hidden="true"
@@ -198,12 +198,12 @@ export default function Projects() {
                   {project.date}
                 </div>
 
-                <p className="mb-5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                <p className="mb-5 text-sm leading-relaxed text-muted">
                   {project.description}
                 </p>
 
                 <div className="mb-6">
-                  <h4 className="mb-3 text-sm font-semibold text-slate-900 dark:text-white">
+                  <h4 className="mb-3 text-sm font-semibold text-foreground">
                     Key Highlights
                   </h4>
 
@@ -211,7 +211,7 @@ export default function Projects() {
                     {project.highlights.map((highlight) => (
                       <li
                         key={highlight}
-                        className="flex items-start gap-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400"
+                        className="flex items-start gap-2 text-sm leading-relaxed text-muted"
                       >
                         <ChevronRight
                           className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400"
@@ -224,7 +224,7 @@ export default function Projects() {
                 </div>
 
                 <div className="mt-auto border-t border-slate-200 pt-5 dark:border-slate-800">
-                  <h4 className="mb-3 text-sm font-semibold text-slate-900 dark:text-white">
+                  <h4 className="mb-3 text-sm font-semibold text-foreground">
                     Technologies & Skills
                   </h4>
 
@@ -232,7 +232,7 @@ export default function Projects() {
                     {project.technologies.map((technology) => (
                       <span
                         key={technology}
-                        className="rounded-lg border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-blue-400/50 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:text-blue-400"
+                        className="rounded-lg border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-800 transition-colors hover:border-blue-400/50 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-100 dark:hover:text-blue-400"
                       >
                         {technology}
                       </span>

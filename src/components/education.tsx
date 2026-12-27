@@ -30,7 +30,7 @@ const education = [
   },
   {
     degree: "Bachelor's in Information Technology",
-    university: "Anna University",
+    university: "Sri Venkateswara College of Engineering, Anna University",
     location: "Chennai, India",
     duration: "August 2019 – June 2023",
     grade: "CGPA: 9.14 / 10",
