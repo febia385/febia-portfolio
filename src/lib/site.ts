@@ -14,6 +14,6 @@ export const siteConfig = {
 
   links: {
     linkedin:
-      "https://www.linkedin.com/in/febia-thomas-bb3415175/",
+      "https://www.linkedin.com/in/febiathomas/",
   },
 };

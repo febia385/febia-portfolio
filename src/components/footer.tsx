@@ -74,7 +74,7 @@ export default function Footer() {
             <div className="flex gap-3">
 
               <a
-                href="https://www.linkedin.com/in/febia-thomas-bb3415175/"
+                href="https://www.linkedin.com/in/febiathomas/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"

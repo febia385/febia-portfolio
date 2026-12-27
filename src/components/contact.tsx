@@ -170,7 +170,7 @@ export default function Contact() {
             {/* LinkedIn */}
 
             <a
-              href="https://www.linkedin.com/in/febia-thomas-bb3415175/"
+              href="https://www.linkedin.com/in/febiathomas/"
               target="_blank"
               rel="noopener noreferrer"
               className="glass-card flex items-center gap-4 p-5"

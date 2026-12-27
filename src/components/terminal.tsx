@@ -22,7 +22,7 @@ type TerminalEntry = {
 const cvPath = "/documents/Febia-Thomas-CV.pdf";
 
 const linkedinUrl =
-  "https://www.linkedin.com/in/febia-thomas-bb3415175/";
+  "https://www.linkedin.com/in/febiathomas/";
 
 const commands = [
   "help",
