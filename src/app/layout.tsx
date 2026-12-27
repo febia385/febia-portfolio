@@ -64,6 +64,7 @@ export const metadata: Metadata = {
   openGraph: {
   type: "website",
   locale: "en_IN",
+  url: siteConfig.url,
   siteName: "Febia Thomas Portfolio",
   title: "Febia Thomas | Cybersecurity Professional",
   description:

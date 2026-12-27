@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { siteConfig } from "@/lib/site";
 import {
   ArrowLeft,
   Download,
@@ -14,6 +15,9 @@ export const metadata: Metadata = {
   title: "Curriculum Vitae",
   description:
     "View and download the professional CV of Febia Thomas, specialising in cybersecurity, penetration testing and security engineering.",
+  alternates: {
+    canonical: siteConfig.url + "/cv",
+  },
 };
 
 const cvPath = "/documents/Febia-Thomas-CV.pdf";

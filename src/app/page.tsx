@@ -14,9 +14,11 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Curriculum Vitae",
+  title: {
+    absolute: "Febia Thomas | Cybersecurity Professional",
+  },
   alternates: {
-    canonical: siteConfig.url + "/cv",
+    canonical: siteConfig.url + "/",
   },
 };
 export default function Home() {
