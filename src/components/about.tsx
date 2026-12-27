@@ -84,11 +84,10 @@ export default function About() {
               </span>
             </h3>
 
-            <div className="space-y-5 leading-relaxed text-muted">
-
+            <div className="space-y-5 leading-relaxed text-muted text-justify">
               <p>
                 I am Febia Thomas, a cybersecurity professional
-                with practical experience in penetration testing,
+                with hands-on experience in penetration testing,
                 vulnerability assessment, security engineering,
                 and threat analysis.
               </p>

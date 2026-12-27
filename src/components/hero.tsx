@@ -11,6 +11,7 @@ import {
   Download,
   ChevronDown,
   FileText,
+  MapPin,
 } from "lucide-react";
 
 const highlights = [
@@ -18,19 +19,27 @@ const highlights = [
     icon: Terminal,
     title: "Penetration Testing",
     description: "Web, API & Mobile Security",
+    location: null,
   },
   {
     icon: ShieldCheck,
     title: "Security Engineering",
     description: "Risk Assessment & Threat Analysis",
+    location: null,
   },
   {
     icon: GraduationCap,
     title: "MSc Cyber Security",
     description: "University of Birmingham",
+    location: "Birmingham, United Kingdom",
+  },
+  {
+    icon: GraduationCap,
+    title: "BTech Information Technology",
+    description: "Sri Venkateswara College of Engineering",
+    location: "Chennai, India",
   },
 ];
-
 export default function Hero() {
   const reduceMotion = useReducedMotion();
 
@@ -95,7 +104,7 @@ export default function Hero() {
             </h2>
 
             {/* Professional Summary */}
-            <p className="mb-8 max-w-xl text-base leading-relaxed text-muted md:text-lg">
+            <p className="mb-8 max-w-xl text-justify text-base leading-relaxed text-muted md:text-lg">
               Cybersecurity professional with an MSc in Cyber
               Security from the University of Birmingham,
               graduating with Distinction. Specialising in
@@ -111,6 +120,7 @@ export default function Hero() {
                 "CEH",
                 "CompTIA CySA+",
                 "MSc Cyber Security",
+                "BTech IT"
               ].map((certification) => (
                 <span
                   key={certification}
@@ -239,7 +249,7 @@ export default function Hero() {
             duration: 0.7,
             delay: 0.4,
           }}
-          className="mt-20 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-20 grid grid-cols-1 gap-5 sm:grid-cols-2"
         >
           {highlights.map((item) => {
             const Icon = item.icon;
@@ -264,6 +274,12 @@ export default function Hero() {
                   <p className="text-sm text-muted">
                     {item.description}
                   </p>
+                  {item.location && (
+                  <p className="mt-1 flex items-center gap-1.5 text-xs text-muted">
+                    <MapPin size={14} className="shrink-0 text-primary" />
+                    {item.location}
+                  </p>
+                )}
                 </div>
               </div>
             );
